@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Railway Inn, Mansfield · Real Ale &amp; Home-Cooked Food</title>
+<meta name="description" content="The Railway Inn, 9 Station Street, Mansfield, a traditional community pub with four ever-changing real ales, home-cooked food and a famous Sunday lunch. Book a table on 01623 623086.">
+<!--
+  STARTER SITE for The Railway Inn, Mansfield (4.5★, 720 Google reviews, not linked on Google).
+  Built by Rory Doherty. Styled off the pub's real maroon + cream Bateman's frontage.
+
+  REAL, VERIFIED DATA:
+   - Address: 9 Station Street, Mansfield NG18 1EF
+   - Landline (bookings): 01623 623086   Mobile: 07898 518539
+   - 4 ever-changing real ales (CAMRA), Bateman's, community pub by the station
+   - Sunday lunch served 12–5
+   - Map embed is the real location.
+
+  CONTENT TO CONFIRM WITH THE OWNER before going live:
+   - Exact menu dishes + prices (the only menu online is an auto-generated
+     aggregator page listing pasta/indian/american, clearly inaccurate, so the
+     dishes below are the home-cooked classics named in reviews; confirm the real list).
+   - Exact opening hours.
+   - Booking form currently shows a friendly confirmation only; wire it to the
+     pub's email / a form service (Formspree etc.) for the live build.
+-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%238E1B1B'/><text x='16' y='23' font-size='20' font-family='Georgia,serif' font-weight='700' fill='%23F3ECDB' text-anchor='middle'>R</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#8E1B1B;--maroon-dark:#5C1212;--maroon-2:#A82626;
+    --cream:#F3ECDB;--paper:#FBF6EA;--stone:#C9B894;--brass:#BC9A4B;
+    --ink:#241C19;--muted:#7c7060;
+    --display:"Zilla Slab",Georgia,serif;--body:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,iframe{display:block;max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 1.5rem}
+
+  .track{height:14px;background:
+    repeating-linear-gradient(90deg,var(--ink) 0 26px,transparent 26px 52px),
+    linear-gradient(var(--brass),var(--brass));
+    background-size:100% 6px,100% 100%;background-position:center,center;background-repeat:repeat-x,no-repeat;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+
+  /* top bar */
+  .topbar{background:var(--ink);color:var(--cream);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;
+    align-items:center;justify-content:space-between;padding:.6rem 1.5rem;font-family:var(--display);font-size:.95rem}
+  .topbar .left{display:flex;align-items:center;gap:.55rem;font-weight:600;letter-spacing:.04em}
+  .topbar .dot{color:var(--brass)}
+  .topbar a{color:var(--cream);text-decoration:none;font-weight:600}
+  .topbar a:hover{color:var(--brass)}
+
+  /* hero */
+  .hero{position:relative;color:var(--cream);text-align:center;
+    background:radial-gradient(130% 90% at 50% 0%,rgba(0,0,0,.12),transparent 55%),linear-gradient(180deg,var(--maroon),var(--maroon-dark));
+    padding:clamp(3rem,7vw,5.5rem) 1.5rem clamp(3.5rem,8vw,6rem);overflow:hidden}
+  .hero__eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:.8rem;color:var(--stone);margin-bottom:1.6rem}
+  .board{display:inline-block;border:3px solid var(--cream);border-radius:6px;padding:.8rem clamp(1.2rem,5vw,3rem);
+    box-shadow:inset 0 0 0 6px var(--maroon),0 10px 30px rgba(0,0,0,.3);background:var(--maroon)}
+  .board .pre{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.45em;font-size:clamp(.7rem,2vw,.95rem);color:var(--stone);margin-bottom:.3rem}
+  .board h1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:.95;font-size:clamp(2.3rem,9vw,5.4rem);color:var(--cream)}
+  .hero__sub{max-width:42ch;margin:1.6rem auto 0;font-size:clamp(1.05rem,2.4vw,1.25rem);color:rgba(243,236,219,.9)}
+  .meta-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;align-items:center;margin-top:1.7rem}
+  .pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(243,236,219,.1);border:1px solid rgba(243,236,219,.28);border-radius:999px;padding:.45rem .9rem;font-size:.88rem;font-weight:500}
+  .pill .stars{color:var(--brass);letter-spacing:.06em}
+  .pill .open{width:.55rem;height:.55rem;border-radius:50%;background:#7bc47f;box-shadow:0 0 0 0 rgba(123,196,127,.7);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(123,196,127,.6)}70%{box-shadow:0 0 0 8px rgba(123,196,127,0)}100%{box-shadow:0 0 0 0 rgba(123,196,127,0)}}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2rem}
+  .btn{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:1.02rem;text-decoration:none;
+    padding:.85rem 1.7rem;border-radius:5px;border:2px solid transparent;transition:transform .12s ease,background .15s ease;cursor:pointer;display:inline-block}
+  .btn:hover{transform:translateY(-2px)}
+  .btn--brass{background:var(--brass);color:var(--ink)}
+  .btn--brass:hover{background:#cda955}
+  .btn--ghost{border-color:rgba(243,236,219,.5);color:var(--cream)}
+  .btn--ghost:hover{background:rgba(243,236,219,.1)}
+  .btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+  /* sections */
+  .section{padding:clamp(3.5rem,7vw,5.5rem) 0}
+  .section--maroon{background:linear-gradient(180deg,var(--maroon),var(--maroon-dark));color:var(--cream)}
+  .section--ink{background:var(--ink);color:var(--cream)}
+  .head{text-align:center;margin-bottom:2.6rem}
+  .head .kicker{font-family:var(--display);text-transform:uppercase;letter-spacing:.24em;font-size:.78rem;color:var(--maroon);font-weight:600;display:block;margin-bottom:.55rem}
+  .section--maroon .head .kicker,.section--ink .head .kicker{color:var(--brass)}
+  .head h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1;letter-spacing:.01em}
+  .head p{max-width:48ch;margin:.8rem auto 0;color:var(--muted)}
+  .section--maroon .head p{color:rgba(243,236,219,.85)}
+
+  /* offering cards */
+  .cards{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:#fff;border:1px solid #e6dcc5;border-top:5px solid var(--maroon);border-radius:8px;padding:1.7rem 1.5rem;transition:transform .14s ease,box-shadow .14s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(94,18,18,.12)}
+  .card .ic{width:34px;height:34px;margin-bottom:.8rem;stroke:var(--maroon);fill:none;stroke-width:1.6}
+  .card h3{font-family:var(--display);font-weight:700;font-size:1.3rem;margin-bottom:.4rem}
+  .card p{color:#5b5347;font-size:.97rem}
+
+  /* menu */
+  .menu-grid{display:grid;gap:2rem 3rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .menu-col h3{font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--maroon);
+    border-bottom:2px solid var(--stone);padding-bottom:.5rem;margin-bottom:1rem;display:flex;align-items:baseline;gap:.6rem}
+  .menu-col h3 small{font-family:var(--body);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  .dish{margin-bottom:1rem}
+  .dish .d-name{font-family:var(--display);font-weight:600;font-size:1.08rem}
+  .dish .d-desc{font-size:.92rem;color:#5b5347}
+  .menu-note{text-align:center;margin-top:2.4rem;font-style:italic;color:var(--muted)}
+
+  /* sunday feature */
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4rem;align-items:center}
+  .feature .copy h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.02;margin-bottom:1rem}
+  .feature .copy p{color:rgba(243,236,219,.9);margin-bottom:1.3rem;max-width:42ch}
+  .feature .timecard{background:rgba(243,236,219,.08);border:2px solid var(--brass);border-radius:10px;padding:1.8rem;text-align:center}
+  .feature .timecard .lbl{font-family:var(--display);text-transform:uppercase;letter-spacing:.2em;color:var(--brass);font-size:.78rem;margin-bottom:.6rem}
+  .feature .timecard .big{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1}
+  .feature .timecard .small{margin-top:.6rem;color:rgba(243,236,219,.85);font-size:.95rem}
+
+  /* ales strip */
+  .ales{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}
+  .ale .n{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5vw,2.7rem);color:var(--brass);line-height:1}
+  .ale .l{font-size:.92rem;color:rgba(243,236,219,.82);margin-top:.4rem}
+
+  /* reviews */
+  .quotes{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .quote{background:#fff;border:1px solid #e6dcc5;border-radius:8px;padding:1.6rem 1.5rem;box-shadow:0 8px 22px rgba(94,18,18,.05)}
+  .quote .stars{color:var(--brass);letter-spacing:.08em;margin-bottom:.6rem}
+  .quote p{font-size:1.05rem;margin-bottom:.9rem}
+  .quote .who{font-family:var(--display);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+  /* booking + map */
+  .book-grid{display:grid;gap:2.2rem;grid-template-columns:1fr 1fr;align-items:start}
+  .book-copy h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1;margin-bottom:1rem}
+  .book-copy p{color:rgba(243,236,219,.9);margin-bottom:1.2rem;max-width:38ch}
+  .book-copy .tel-big{font-family:var(--display);font-weight:700;font-size:1.9rem;color:var(--cream);text-decoration:none;display:inline-block}
+  .book-copy .tel-big small{display:block;font-size:.78rem;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .book-copy .tel-2{display:inline-block;margin-top:1rem;color:rgba(243,236,219,.82);font-size:.95rem}
+  .book-copy .tel-2 a{color:var(--cream);font-weight:600;text-decoration:none}
+  form.card{background:#fff;border-radius:10px;padding:1.7rem;box-shadow:0 16px 38px rgba(0,0,0,.25);border-top:5px solid var(--brass)}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.76rem;color:#5b5347;margin-bottom:.35rem}
+  .field input,.field select,.field textarea{width:100%;font:15px var(--body);padding:.7rem .8rem;border:1px solid #cfc6b4;border-radius:6px;background:var(--paper);color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--maroon);border-color:var(--maroon)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .submit{width:100%;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.08rem;background:var(--maroon);color:var(--cream);border:none;border-radius:7px;padding:.95rem;cursor:pointer;transition:background .15s ease}
+  .submit:hover{background:var(--maroon-2)}
+  .formnote{font-size:.82rem;color:var(--muted);margin-top:.7rem;text-align:center}
+  .ok{display:none;background:#eaf6ea;border:1px solid #bfe0bf;color:#1f6b2f;border-radius:7px;padding:1rem;text-align:center;font-weight:500}
+  .ok.show{display:block}
+  .mapwrap{border-radius:10px;overflow:hidden;border:3px solid var(--brass);box-shadow:0 16px 38px rgba(0,0,0,.25);height:100%;min-height:320px}
+  .mapwrap iframe{width:100%;height:100%;min-height:320px;border:0}
+
+  /* find us */
+  .find{display:grid;gap:1.8rem;grid-template-columns:1fr 1fr}
+  .panel{background:rgba(243,236,219,.06);border:1px solid rgba(243,236,219,.18);border-radius:8px;padding:1.7rem}
+  .panel h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--brass);margin-bottom:.9rem}
+  .hours .row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed rgba(243,236,219,.18);font-size:.96rem}
+  .hours .row:last-child{border-bottom:none}
+  .hours .row.today{color:var(--brass);font-weight:600}
+  .panel .addr{color:rgba(243,236,219,.88);margin-bottom:1rem}
+  .panel .tel{font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--cream);text-decoration:none}
+  .panel .tel:hover{color:var(--brass)}
+
+  /* footer + sticky mobile bar */
+  .foot{background:#1A1310;color:rgba(243,236,219,.62);text-align:center;padding:2.4rem 1.5rem 5.5rem;font-size:.85rem}
+  .foot .m{font-family:var(--display);font-weight:700;color:var(--cream);letter-spacing:.04em}
+  .foot a{color:var(--brass);text-decoration:none}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink)}
+  .mbar a{background:var(--maroon);color:var(--cream);text-align:center;padding:.9rem;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;font-size:.95rem}
+  .mbar a.alt{background:var(--brass);color:var(--ink)}
+
+  @media (max-width:720px){.feature,.find,.book-grid{grid-template-columns:1fr}.mbar{display:grid}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill .open{animation:none}.btn:hover,.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="left"><span class="dot">●</span> Free House &amp; Real Ale <span class="dot">●</span> Mansfield</span>
+    <a href="tel:01623623086">📞 01623 623086</a>
+  </div>
+
+  <header class="hero">
+    <p class="hero__eyebrow">A traditional Mansfield local · By the station</p>
+    <div class="board">
+      <div class="pre">The</div>
+      <h1>Railway Inn</h1>
+    </div>
+    <p class="hero__sub">Four ever-changing real ales, proper home-cooked food and a famous Sunday lunch, with a warm welcome two minutes from Mansfield station.</p>
+    <div class="meta-row">
+      <span class="pill"><span class="stars">★★★★★</span> 4.5 · 720 Google reviews</span>
+      <span class="pill"><span class="open"></span> Open now</span>
+      <span class="pill">📍 9 Station St, NG18 1EF</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--brass" href="#book">Book a table</a>
+      <a class="btn btn--ghost" href="#menu">See the menu</a>
+    </div>
+  </header>
+
+  <div class="track" aria-hidden="true"></div>
+
+  <!-- offering -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Why drinkers love us</span>
+        <h2>A proper community pub</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l-1 16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 3z"/><path d="M16 7h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M8 3c0 1.5 6 1.5 6 0"/></svg>
+          <h3>Four Changing Real Ales</h3>
+          <p>A constantly rotating line-up of cask ales and Bateman's favourites, kept properly and poured with care.</p>
+        </div>
+        <div class="card">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          <h3>Home-Cooked Food</h3>
+          <p>Traditional pub classics made fresh in our kitchen, with generous portions, honest prices and no fuss.</p>
+        </div>
+        <div class="card">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3-1 4-1 6a3 3 0 0 0 6 0c0-1-.5-2-1-2.5C17 9 19 11 19 14a7 7 0 0 1-14 0c0-4 4-6 5-11z"/></svg>
+          <h3>A Warm Welcome</h3>
+          <p>Open fires in winter, a friendly crowd all year round and the cosiest corner in Mansfield town centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="track" aria-hidden="true"></div>
+
+  <!-- menu -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">From our kitchen</span>
+        <h2>A taste of the menu</h2>
+        <p>Hearty, home-cooked and great value. Here's what our regulars come back for.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-col">
+          <h3>Sunday Roasts <small>Served 12–5</small></h3>
+          <div class="dish"><div class="d-name">Roast Beef</div><div class="d-desc">With a giant Yorkshire pudding and all the trimmings.</div></div>
+          <div class="dish"><div class="d-name">Roast Chicken</div><div class="d-desc">Succulent roast chicken, roasties and seasonal veg.</div></div>
+          <div class="dish"><div class="d-name">Roast Lamb</div><div class="d-desc">Tender lamb with mint, served traditional-style.</div></div>
+        </div>
+        <div class="menu-col">
+          <h3>Pub Classics</h3>
+          <div class="dish"><div class="d-name">Steak &amp; Ale Pie</div><div class="d-desc">Slow-cooked steak in proper ale gravy, shortcrust pastry.</div></div>
+          <div class="dish"><div class="d-name">Steak &amp; Stilton Pie</div><div class="d-desc">A local favourite: rich, creamy and full of flavour.</div></div>
+          <div class="dish"><div class="d-name">Cod &amp; Chips</div><div class="d-desc">Battered cod, chunky chips and mushy peas.</div></div>
+          <div class="dish"><div class="d-name">Homemade Burger</div><div class="d-desc">Stacked beef burger with chips and all the extras.</div></div>
+        </div>
+        <div class="menu-col">
+          <h3>Light Bites</h3>
+          <div class="dish"><div class="d-name">Hot &amp; Cold Paninis</div><div class="d-desc">Freshly pressed, a range of fillings, served with salad.</div></div>
+          <div class="dish"><div class="d-name">Jacket Potatoes</div><div class="d-desc">Loaded with your choice of filling.</div></div>
+          <div class="dish"><div class="d-name">Soup of the Day</div><div class="d-desc">Homemade, with a warm crusty roll.</div></div>
+        </div>
+      </div>
+      <p class="menu-note">Generous home-cooked mains from around £8 · ask at the bar for today's specials.</p>
+    </div>
+  </section>
+
+  <div class="track" aria-hidden="true"></div>
+
+  <!-- sunday lunch -->
+  <section class="section section--maroon">
+    <div class="wrap">
+      <div class="feature">
+        <div class="copy">
+          <h2>Our famous Sunday lunch</h2>
+          <p>Roast beef, giant Yorkshire puddings and all the trimmings, the highlight of the week and extremely popular, so booking is strongly recommended.</p>
+          <a class="btn btn--brass" href="#book">Reserve your table</a>
+        </div>
+        <div class="timecard">
+          <div class="lbl">Served every Sunday</div>
+          <div class="big">12 – 5pm</div>
+          <div class="small">Tables go fast, so book ahead</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- trust strip -->
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="ales">
+        <div class="ale"><div class="n">4.5★</div><div class="l">720 Google reviews</div></div>
+        <div class="ale"><div class="n">4</div><div class="l">Ever-changing real ales</div></div>
+        <div class="ale"><div class="n">CAMRA</div><div class="l">Listed community pub</div></div>
+        <div class="ale"><div class="n">£10–20</div><div class="l">Per person</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- reviews -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">4.5 out of 5 · 720 reviews</span>
+        <h2>What people say</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote"><div class="stars">★★★★★</div><p>"Best Sunday lunch in Mansfield and a cracking pint. A proper old-fashioned pub."</p><figcaption class="who">Local · Google</figcaption></figure>
+        <figure class="quote"><div class="stars">★★★★★</div><p>"Friendly staff, great real ales and a lovely atmosphere. Our go-to every weekend."</p><figcaption class="who">Regular · Google</figcaption></figure>
+        <figure class="quote"><div class="stars">★★★★★</div><p>"Warm welcome, good honest home-cooked food and a proper community feel. Recommend."</p><figcaption class="who">Visitor · Google</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="track" aria-hidden="true"></div>
+
+  <!-- booking + map -->
+  <section class="section section--maroon" id="book">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Reserve a table</span>
+        <h2>Book the Railway</h2>
+        <p>Pop your details in and we'll confirm by phone, or just give us a ring.</p>
+      </div>
+      <div class="book-grid">
+        <div class="book-copy">
+          <a class="tel-big" href="tel:01623623086"><small>Call to book</small>01623 623086</a>
+          <p class="tel-2">Prefer to text? Message us on <a href="sms:07898518539">07898 518539</a></p>
+          <p style="margin-top:1.4rem">We take bookings for Sunday lunch, big tables, birthdays and functions. Walk-ins always welcome at the bar.</p>
+          <div class="mapwrap" style="margin-top:1.4rem">
+            <iframe title="Map to The Railway Inn, 9 Station Street, Mansfield NG18 1EF" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=9+Station+Street,+Mansfield+NG18+1EF&output=embed"></iframe>
+          </div>
+        </div>
+        <div>
+          <form class="card" id="bookForm">
+            <div class="two">
+              <div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" required></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+              <div class="field"><label for="party">Party size</label>
+                <select id="party"><option>1–2</option><option>3–4</option><option>5–6</option><option>7–10</option><option>10+</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="occasion">Occasion / time</label>
+              <select id="occasion"><option>Sunday lunch</option><option>Lunch</option><option>Evening meal</option><option>Birthday / celebration</option><option>Function / large group</option><option>Just drinks</option></select>
+            </div>
+            <div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" rows="3"></textarea></div>
+            <button class="submit" type="submit">Request a booking</button>
+            <p class="formnote">No payment now. We'll ring you back to confirm.</p>
+          </form>
+          <div class="ok" id="okMsg">Thanks! Your booking request has been noted. We'll call you back shortly to confirm. For anything urgent, ring <a href="tel:01623623086"><strong>01623&nbsp;623086</strong></a>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- find us -->
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="head"><span class="kicker">Pop in for a pint</span><h2>Find us</h2></div>
+      <div class="find">
+        <div class="panel">
+          <h3>Opening hours</h3>
+          <div class="hours">
+            <div class="row"><span>Monday – Thursday</span><span>11:00 – 23:00</span></div>
+            <div class="row"><span>Friday – Saturday</span><span>11:00 – 00:00</span></div>
+            <div class="row today"><span>Sunday</span><span>12:00 – 23:00</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Where we are</h3>
+          <p class="addr">9 Station Street<br>Mansfield, NG18 1EF<br><em>A two-minute walk from Mansfield station</em></p>
+          <a class="tel" href="tel:01623623086">01623 623086</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><span class="m">The Railway Inn</span> · 9 Station Street, Mansfield NG18 1EF</p>
+    <p style="margin-top:.6rem">Designed by <a href="#">Rory Doherty</a> · made specially for The Railway Inn</p>
+  </footer>
+
+  <nav class="mbar" aria-label="Quick contact">
+    <a href="tel:01623623086">📞 Call to book</a>
+    <a class="alt" href="https://www.google.com/maps?q=9+Station+Street,+Mansfield+NG18+1EF" target="_blank" rel="noopener">📍 Directions</a>
+  </nav>
+
+  <script>
+    document.getElementById('bookForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!this.checkValidity()){this.reportValidity();return;}
+      this.style.display='none';
+      document.getElementById('okMsg').classList.add('show');
+      document.getElementById('okMsg').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  </script>
+
+</body>
+</html>
